@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Cardiológico Editable - Final</title>
+<style>
+    :root {
+        --dotted-border: 1.5px dotted #000;
+    }
+    @page {
+        size: A4;
+        margin: 5mm 10mm;
+    }
+    body {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 13px;
+        margin: 0;
+        padding: 10px;
+        background-color: #e0e0e0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .page {
+        width: 210mm;
+        height: 297mm;
+        background: white;
+        padding: 15mm 20mm;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+    }
+    .print-btn {
+        margin-bottom: 15px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #0056b3;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+    .print-btn:hover { background-color: #003d82; }
+    .info-banner {
+        margin-bottom: 15px;
+        padding: 10px;
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+        border-radius: 5px;
+        max-width: 210mm;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+    }
+
+    @media print {
+        body { background-color: white; padding: 0; margin: 0; display: block; }
+        .page { box-shadow: none; padding: 0; width: 100%; height: 100%; border: none; }
+        .print-btn, .info-banner { display: none !important; }
+        textarea, input[type="text"] {
+            border-bottom: 1.5px dotted #000;
+            resize: none;
+        }
+    }
+
+    /* Header Logo */
+    .header-logo-container {
+        text-align: center;
+        margin-bottom: 25px;
+        width: 100%;
+        /* Fondo blanco para asegurar visibilidad del logo */
+        background-color: white; 
+    }
+    .header-logo-container img {
+        width: 100%; 
+        max-width: 600px;
+        height: auto;
+        /* IMPORTANTE: Mostrar la imagen. Asegura que el src sea válido o se incruste. */
+        display: block; 
+        margin: 0 auto;
+    }
+
+    /* Fallback interactivo para cargar el logo si falla la referencia local */
+    .logo-upload-prompt {
+        display: block;
+        padding: 20px;
+        border: 2px dashed #0056b3;
+        color: #0056b3;
+        cursor: pointer;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+    }
+
+    /* Titles */
+    .title {
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: underline;
+        margin-bottom: 25px;
+    }
+
+    /* Form Rows */
+    .row {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        width: 100%;
+        gap: 10px;
+    }
+    .row-inline {
+        display: flex;
+        align-items: baseline;
+        margin-bottom: 12px;
+        width: 100%;
+        gap: 5px;
+    }
+    label { font-weight: bold; white-space: nowrap; }
+
+    /* Input Groups for Names */
+    .input-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .input-col input {
+        border: none;
+        border-bottom: var(--dotted-border);
+        background: transparent;
+        font-family: inherit;
+        font-size: 14px;
+        padding: 2px 5px;
+        text-align: center;
+        outline: none;
+    }
+    .input-col input:focus { background-color: #f0f8ff; }
+    .input-col span {
+        text-align: center;
+        font-size: 10px;
+        font-weight: bold;
+        margin-top: 3px;
+    }
+
+    /* Standard Inputs */
+    input[type="text"] {
+        border: none;
+        border-bottom: var(--dotted-border);
+        background: transparent;
+        font-family: inherit;
+        font-size: 14px;
+        padding: 0 5px;
+        flex-grow: 1;
+        outline: none;
+    }
+    input[type="text"]:focus { background-color: #f0f8ff; }
+    .w-small { width: 50px; flex-grow: 0 !important; }
+
+    /* Textareas for multiline */
+    .section-block { margin-bottom: 12px; }
+    .section-title {
+        font-weight: bold;
+        margin-bottom: 3px;
+        display: block;
+        font-size: 12px;
+    }
+    textarea {
+        width: 100%;
+        border: none;
+        border-bottom: var(--dotted-border);
+        background: transparent;
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.5;
+        padding: 0 5px;
+        outline: none;
+        resize: vertical;
+    }
+    textarea:focus { background-color: #f0f8ff; }
+
+    /* Centered Footer Signatures */
+    .footer-signatures {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 90px; /* Espacio amplio para firma */
+        font-weight: bold;
+    }
+    .sig-box {
+        text-align: center;
+        width: 250px;
+        margin-bottom: 15px;
+    }
+    .sig-line {
+        border-top: var(--dotted-border);
+        margin-bottom: 5px;
+    }
+    .date-box {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        margin-top: 5px;
+        font-size: 13px;
+    }
+    .date-box input { text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="info-banner">
+    <strong>Instrucciones:</strong> Puede llenar los datos directamente en las líneas.<br>
+    <em>Si el logo de la clínica no aparece automáticamente, haz clic en el recuadro punteado azul para seleccionarlo desde tu computadora.</em><br>
+    Use "Imprimir / Guardar PDF" cuando termine.
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF (1 Página)</button>
+
+<div class="page">
+
+    <!-- Header Logo con sistema de carga manual interactiva -->
+    <div class="header-logo-container" id="logoContainer" onclick="document.getElementById('logoInput').click()">
+        <!-- Intenta cargar la imagen local por defecto -->
+        <img src="imagen_3.png" id="clinicLogo" alt="Logo Clínica María Inmaculada" onerror="this.style.display='none'; document.getElementById('uploadPrompt').style.display='block';">
+        
+        <!-- Si falla (porque el navegador no encuentra el archivo local por seguridad), muestra esto: -->
+        <div id="uploadPrompt" class="logo-upload-prompt" style="display:none;">
+            📸 Clic aquí para insertar el logo "imagen_3.png"
+        </div>
+        <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="loadLogo(event)">
+    </div>
+
+    <div class="title">INFORME CARDIOLOGICO</div>
+
+    <div class="row">
+        <div class="input-col">
+            <input type="text">
+            <span>APELLIDO PATERNO</span>
+        </div>
+        <div class="input-col">
+            <input type="text">
+            <span>APELLIDO MATERNO</span>
+        </div>
+        <div class="input-col">
+            <input type="text">
+            <span>NOMBRE</span>
+        </div>
+    </div>
+
+    <div class="row-inline">
+        <label>EDAD:</label><input type="text" class="w-small">
+        <label style="margin-left:10px;">SEXO:</label><input type="text" class="w-small">
+        <label style="margin-left:10px;">PROCEDENCIA:</label><input type="text">
+    </div>
+
+    <div class="row-inline">
+        <label>RESIDENCIA ACTUAL:</label><input type="text">
+    </div>
+
+    <div class="section-block">
+        <span class="section-title">ANTECEDENTES DE ENFERMEDAD CARDIACA PREVIA:</span>
+        <textarea rows="2"></textarea>
+    </div>
+
+    <div class="section-block">
+        <span class="section-title">ANTECEDENTES PATOLÓGICOS RELEVANTES:</span>
+        <textarea rows="2"></textarea>
+    </div>
+
+    <div class="section-block">
+        <span class="section-title">MEDICACIÓN RECIBIDA EN EL CURSO DEL ÚLTIMO MES:</span>
+        <textarea rows="2"></textarea>
+    </div>
+
+    <div class="section-block">
+        <span class="section-title">INFORME DE ELECTROCARDIOGRAMA:</span>
+        <textarea rows="4"></textarea> 
+    </div>
+
+    <div class="section-block">
+        <span class="section-title">CONCLUSION DIAGNOSTICA:</span>
+        <textarea rows="2"></textarea>
+    </div>
+
+    <div class="footer-signatures">
+        <div class="sig-box">
+            <div class="sig-line"></div>
+            FIRMA DEL MEDICO
+        </div>
+        <div class="date-box">
+            FECHA: <input type="text" class="w-small"> DE <input type="text" style="width:120px;"> 20<input type="text" style="width:30px;">
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function loadLogo(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('clinicLogo');
+                img.src = e.target.result;
+                img.style.display = 'block'; // Muestra la imagen cargada
+                document.getElementById('uploadPrompt').style.display = 'none'; // Oculta el mensaje
+                document.getElementById('logoContainer').style.border = 'none'; // Quita bordes si los hubiera
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+</script>
+
+</body>
+</html>
